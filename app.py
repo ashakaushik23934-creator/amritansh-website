@@ -44,6 +44,8 @@ ACTIONS = ("skills", "education", "sports", "skill_bca", "experience", "visitors
            "hrit_site", "algohype_site", "top", "bottom", "none")
 ALLOWED_EXT = {".html", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp",
                ".ico", ".woff2", ".txt", ".xml"}
+# If the website files sit next to app.py (no site/ folder), only these names are ever served.
+FLAT_PUBLIC = {"index.html", "style.css", "script.js", "admin.html", "admin.js"}
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,200}\.[^@\s]{2,}$")
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 LINK_RE = re.compile(r"https?:|www\.|://", re.IGNORECASE)
@@ -71,8 +73,13 @@ class Config:
         e = os.environ if env is None else env
         self.host = e.get("HOST", "127.0.0.1")
         self.port = int(e.get("PORT", "8000"))
-        self.site_dir = Path(e.get("SITE_DIR", BASE / "site")).resolve()
-        self.profile_path = Path(e.get("PROFILE_PATH", BASE / "data" / "profile.json"))
+        default_site = BASE / "site" if (BASE / "site").is_dir() else BASE
+        self.site_dir = Path(e.get("SITE_DIR", default_site)).resolve()
+        self.flat_site = self.site_dir == BASE.resolve()          # website files live beside app.py
+        default_profile = BASE / "data" / "profile.json"
+        if not default_profile.is_file() and (BASE / "profile.json").is_file():
+            default_profile = BASE / "profile.json"
+        self.profile_path = Path(e.get("PROFILE_PATH", default_profile))
         self.db_path = str(e.get("DB_PATH", BASE / "data" / "messages.db"))
         self.anthropic_key = e.get("ANTHROPIC_API_KEY", "").strip()
         self.model = e.get("MODEL", "claude-haiku-5-5")
@@ -542,6 +549,8 @@ def create_app(cfg: Config | None = None, claude_fn=None, notify_fn=None) -> Fla
     def site(path: str):
         p = Path(path)
         if any(part.startswith(".") for part in p.parts) or p.suffix.lower() not in ALLOWED_EXT:
+            raise NotFound()
+        if cfg.flat_site and path not in FLAT_PUBLIC:
             raise NotFound()
         resp = send_from_directory(cfg.site_dir, path, max_age=300)
         if p.suffix.lower() == ".html":

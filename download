@@ -1,6 +1,5 @@
 .env
-data/messages.db
-data/messages.db-*
+data/messages.db*
 __pycache__/
 *.pyc
-.venv/
+test_app.py
