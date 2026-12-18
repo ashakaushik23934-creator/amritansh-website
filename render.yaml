@@ -1,0 +1,18 @@
+# Render blueprint. Secret values are asked for in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: amritansh-website
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt gunicorn
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 wsgi:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: NTFY_TOPIC
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

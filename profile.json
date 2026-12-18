@@ -1,0 +1,102 @@
+{
+  "name": "Amritansh Kaushik",
+  "headline": "Skill BCA student at HRIT University",
+  "summary": "Skill BCA student at HRIT University with hands-on skills in design, video, SEO and digital marketing, and a sports background in badminton and hammer throw.",
+  "education": {
+    "highest_completed": "12th",
+    "current": "Skill BCA, 1st year",
+    "university": {
+      "name": "HRIT University",
+      "city": "Ghaziabad",
+      "website": "https://hrituniversity.edu.in/"
+    }
+  },
+  "skill_bca": {
+    "summary": "A normal BCA degree with internships from the first semester, so students gain practical experience alongside their studies.",
+    "internships_from": "first semester",
+    "classes": "offline",
+    "class_time": "7:30 AM to 9:30 AM",
+    "note": "Classes last only two hours, so students can go to a job or an internship afterwards."
+  },
+  "experience": [
+    {
+      "company": "The Algohype",
+      "type": "Internship",
+      "duration_months": 3,
+      "status": "completed",
+      "website": "https://thealgohype.com/"
+    }
+  ],
+  "sports": [
+    {
+      "name": "Badminton",
+      "result": "Runner-up (2nd place)",
+      "level": "Bareilly Mandal",
+      "year": 2025
+    },
+    {
+      "name": "Hammer throw",
+      "result": "Took part",
+      "level": "State championship",
+      "place": "Banaras",
+      "year": 2024
+    }
+  ],
+  "skills": [
+    {
+      "group": "Design tools",
+      "items": [
+        "Canva",
+        "Adobe Photoshop",
+        "Adobe Premiere",
+        "Adobe After Effects",
+        "Adobe Express",
+        "CapCut"
+      ]
+    },
+    {
+      "group": "Creative",
+      "items": [
+        "Graphic Design",
+        "Photo Editing",
+        "Video Editing",
+        "Creative Maker",
+        "Content Creator",
+        "AI Content Creator",
+        "Content Writer",
+        "Social Media Management"
+      ]
+    },
+    {
+      "group": "Marketing and SEO",
+      "items": [
+        "Digital Marketing",
+        "SEO Executive",
+        "SEO Analyst",
+        "SEO Tools",
+        "Advertisements",
+        "Google Ads (AdWords)",
+        "Sales"
+      ]
+    },
+    {
+      "group": "Web and data",
+      "items": [
+        "Web Developer",
+        "WordPress",
+        "Excel",
+        "Microsoft 365",
+        "Data Analyst"
+      ]
+    }
+  ],
+  "sections": [
+    "skills",
+    "work experience",
+    "education",
+    "sports career",
+    "contact form",
+    "visitor book"
+  ],
+  "contact": "a contact form on the site (no phone number or email is published)"
+}

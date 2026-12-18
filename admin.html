@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin</title>
+<style>
+:root{--bg:#060b13;--surface:#0b1420;--line:#1b2c3a;--fg:#e8eef2;--muted:#93a4b1;--teal:#2cc4a3;--red:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:860px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:32px 0 12px}
+p{color:var(--muted);margin:0 0 16px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+input{flex:1;min-width:200px;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--teal);color:#03111a;cursor:pointer}
+button.del{min-height:34px;padding:0 12px;background:transparent;color:var(--red);border:1px solid var(--line);font-weight:500}
+input:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.who{min-width:0;overflow-wrap:anywhere}
+.who b{font-weight:600}.who small{color:var(--muted);display:block}
+.who div{white-space:pre-wrap;margin-top:4px}
+#msg{color:var(--red);min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin</h1>
+  <p>Enter your ADMIN_TOKEN to see contact messages and visitor-book entries. The token is kept only in this browser tab.</p>
+  <form id="login"><label for="token" hidden>Admin token</label><input id="token" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN"><button type="submit">Open</button></form>
+  <div id="msg" role="status"></div>
+  <div id="data" hidden>
+    <h2>Contact messages <span id="mcount"></span></h2><ul id="messages"></ul>
+    <h2>Visitor book <span id="vcount"></span></h2><ul id="visitors"></ul>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

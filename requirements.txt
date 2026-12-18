@@ -1,0 +1,4 @@
+Flask>=3.0
+# Production server, pick one:
+#   gunicorn>=22        (Linux, macOS)
+#   waitress>=3         (Windows, Linux, macOS)
